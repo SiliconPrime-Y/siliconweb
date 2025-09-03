@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    font-feature-settings: 'cv11' 1, 'ss01' 1;
+  }
+}
+
+@layer components {
+  .hero-text {
+    @apply font-black tracking-tight;
+    font-feature-settings: 'cv11' 1, 'ss01' 1;
+  }
+  
+  .video-text-mask {
+    background: linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.5) 50%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .video-text-fill {
+    /* Fallback for browsers that don't support clip-path */
+    background: linear-gradient(45deg, #1f2937, #374151, #1f2937);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  /* Support for video text masking */
+  .video-masked-text {
+    background: linear-gradient(
+      45deg,
+      rgba(31, 41, 55, 0.9) 0%,
+      rgba(55, 65, 81, 0.6) 30%,
+      rgba(31, 41, 55, 0.3) 50%,
+      rgba(55, 65, 81, 0.6) 70%,
+      rgba(31, 41, 55, 0.9) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    mix-blend-mode: multiply;
+  }
+  
+  .scroll-indicator {
+    @apply w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center;
+    animation: bounce 2s infinite;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+  }
+}
